@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.mail-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgb(13 110 253 / 12%), transparent 32rem),
+    #f4f7fb;
+}
+
+.formulaire {
+  border-radius: 1.25rem;
+}
+
+.formulaire__header {
+  color: #fff;
+  background: linear-gradient(135deg, #0d6efd, #084298);
+}
+
+.formulaire__icon {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: #0d6efd;
+  font-size: 1.35rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
+}
+
+.form-label {
+  color: #24324a;
+}
+
+.input-group-text {
+  min-width: 3rem;
+  justify-content: center;
+  color: #0d6efd;
+  background-color: #eef5ff;
+}
+
+.form-control,
+.input-group-text {
+  border-color: #ced8e5;
+}
+
+.form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgb(13 110 253 / 16%);
+}
+
+textarea.form-control {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.btn-primary {
+  min-height: 3.25rem;
+  box-shadow: 0 0.5rem 1rem rgb(13 110 253 / 20%);
+}
+
+.btn-primary:disabled {
+  box-shadow: none;
+}

@@ -1,0 +1,91 @@
+<main class="mail-page d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+        <section class="formulaire card border-0 shadow-lg overflow-hidden" aria-labelledby="mail-title">
+          <div class="formulaire__header card-header border-0 p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3">
+              <span class="formulaire__icon d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                <i class="bi bi-envelope-paper-fill"></i>
+              </span>
+              <div>
+                <h1 id="mail-title" class="h3 fw-bold mb-1">Envoyer un message</h1>
+                <p class="mb-0 text-white-50">Complétez le formulaire et ajoutez vos images.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body bg-white p-4 p-md-5">
+            <form [formGroup]="form" (ngSubmit)="submitForm()">
+              <div class="mb-4">
+                <label for="email" class="form-label fw-semibold">Adresse e-mail</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"><i class="bi bi-at"></i></span>
+                  <input
+                    id="email"
+                    type="email"
+                    class="form-control form-control-lg"
+                    formControlName="email"
+                    placeholder="nom@exemple.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="subject" class="form-label fw-semibold">Objet</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"><i class="bi bi-chat-left-text"></i></span>
+                  <input
+                    id="subject"
+                    type="text"
+                    class="form-control form-control-lg"
+                    formControlName="subject"
+                    placeholder="Objet de votre message"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="content" class="form-label fw-semibold">Message</label>
+                <textarea
+                  id="content"
+                  class="form-control"
+                  formControlName="content"
+                  placeholder="Écrivez votre message ici…"
+                  rows="6"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label for="images" class="form-label fw-semibold">Images jointes</label>
+                <input
+                  id="images"
+                  type="file"
+                  class="form-control"
+                  accept="image/*"
+                  multiple
+                  (change)="onFileSelected($event)"
+                  aria-describedby="images-help"
+                  required
+                />
+                <div id="images-help" class="form-text">
+                  <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                  Vous pouvez sélectionner plusieurs images.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100 fw-semibold" [disabled]="form.invalid">
+                <i class="bi bi-send-fill me-2" aria-hidden="true"></i>
+                Envoyer le message
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
